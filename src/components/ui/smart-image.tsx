@@ -25,13 +25,33 @@ const ImageContent = ({
   sizes = '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw',
   isPriority = false,
 }: SmartImageProps) => {
-  const direct = /^(https:\/\/|data:image\/|\/)/.test(photoId)
-  const [status, setStatus] = useState<LoadStatus>('loading')
+  const trimmed = photoId?.trim() ?? ''
+  const direct = /^(https:\/\/|data:image\/|\/)/.test(trimmed)
+  const [status, setStatus] = useState<LoadStatus>(trimmed ? 'loading' : 'error')
 
   // Cached images can finish before React attaches onLoad.
   const handleRef = useCallback((node: HTMLImageElement | null) => {
     if (node?.complete && node.naturalWidth > 0) setStatus('loaded')
   }, [])
+
+  if (!trimmed) {
+    return (
+      <div
+        role="img"
+        aria-label={alt}
+        className={cn(
+          'relative grid place-items-center overflow-hidden rounded-2xl bg-gradient-to-br from-cream via-blush/25 to-kraft/25 p-6 text-olive/45',
+          className,
+        )}
+      >
+        <img
+          src="/brand-logo.png"
+          alt={alt}
+          className="h-24 w-24 rounded-full object-contain opacity-85 shadow-sm sm:h-32 sm:w-32"
+        />
+      </div>
+    )
+  }
 
   return (
     <div className={cn('relative overflow-hidden rounded-2xl bg-kraft/25', className)}>
@@ -43,8 +63,8 @@ const ImageContent = ({
       ) : (
         <img
           ref={handleRef}
-          src={direct ? getOptimizedImageUrl(photoId, { width: 1200 }) : unsplashSrc(photoId, 800)}
-          srcSet={direct ? undefined : unsplashSrcSet(photoId)}
+          src={direct ? getOptimizedImageUrl(trimmed, { width: 1200 }) : unsplashSrc(trimmed, 800)}
+          srcSet={direct ? undefined : unsplashSrcSet(trimmed)}
           sizes={sizes}
           alt={alt}
           loading={isPriority ? 'eager' : 'lazy'}

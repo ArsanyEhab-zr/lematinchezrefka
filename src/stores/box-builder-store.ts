@@ -407,11 +407,11 @@ export const useBoxBuilderStore = create<BoxBuilderStoreState>()(
       }
 
       return {
-        categories: INITIAL_CATEGORIES,
-        boxes: INITIAL_BOXES,
-        components: INITIAL_COMPONENTS,
-        items: INITIAL_ITEMS,
-        swapOptions: INITIAL_SWAP_OPTIONS,
+        categories: [],
+        boxes: [],
+        components: [],
+        items: [],
+        swapOptions: [],
 
         activeBoxId: null,
         selectedSwaps: {},
@@ -962,11 +962,11 @@ export const useBoxBuilderStore = create<BoxBuilderStoreState>()(
 
         resetToDefaults: () => {
           set({
-            categories: INITIAL_CATEGORIES,
-            boxes: INITIAL_BOXES,
-            components: INITIAL_COMPONENTS,
-            items: INITIAL_ITEMS,
-            swapOptions: INITIAL_SWAP_OPTIONS,
+            categories: [],
+            boxes: [],
+            components: [],
+            items: [],
+            swapOptions: [],
             activeBoxId: null,
             selectedSwaps: {},
             quantity: 1,
@@ -977,6 +977,14 @@ export const useBoxBuilderStore = create<BoxBuilderStoreState>()(
     },
     {
       name: 'le-matin-box-config-v2',
+      version: 4,
+      migrate: () => ({
+        categories: [],
+        boxes: [],
+        components: [],
+        items: [],
+        swapOptions: [],
+      }),
       storage: createJSONStorage(() => localStorage),
       merge: (persistedState, currentState) => {
         const persisted = persistedState as Partial<BoxBuilderStoreState> | undefined

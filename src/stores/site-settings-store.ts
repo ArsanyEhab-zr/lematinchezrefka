@@ -81,10 +81,10 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsValues = {
   faviconUrl: '/brand-logo.png',
   siteTitleEn: 'Le Matin chez Refka — Fait maison, avec amour',
   siteTitleAr: 'لو ماتان شي رفقة — صنع منزلي بكل حب',
-  heroImageUrl: 'https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=1200&q=80',
-  storyImage1Url: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=800&q=80',
-  storyImage2Url: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80',
-  storyImage3Url: 'https://images.unsplash.com/photo-1495214783159-3503fd1b572d?auto=format&fit=crop&w=800&q=80',
+  heroImageUrl: '',
+  storyImage1Url: '',
+  storyImage2Url: '',
+  storyImage3Url: '',
   tiktokUrl: '',
   googleMapsUrl: '',
   contactEmail: 'bonjour@lematin-refka.com',
@@ -235,6 +235,18 @@ export const useSiteSettingsStore = create<SiteSettingsStore>()(
     }),
     {
       name: 'le-matin-site-settings',
+      version: 4,
+      migrate: (persisted) => {
+        const prev = (persisted as Partial<SiteSettingsStore> | undefined) ?? {}
+        const cleanMedia = (val?: string) => (val && val.includes('unsplash') ? '' : (val ?? ''))
+        return {
+          ...prev,
+          heroImageUrl: cleanMedia(prev.heroImageUrl),
+          storyImage1Url: cleanMedia(prev.storyImage1Url),
+          storyImage2Url: cleanMedia(prev.storyImage2Url),
+          storyImage3Url: cleanMedia(prev.storyImage3Url),
+        }
+      },
       storage: createJSONStorage(() => localStorage),
       onRehydrateStorage: () => (state) => {
         if (state?.activeLanguage) {

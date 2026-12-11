@@ -19,7 +19,21 @@ export const MasonryGrid = () => {
     if (!active && dialog.current?.open) dialog.current.close()
     if (!active && activeId) setActiveId(null)
   }, [active, activeId])
-  if (visible.length === 0) return null
+  if (visible.length === 0) {
+    return (
+      <div className="rounded-3xl border-2 border-dashed border-kraft bg-cream px-6 py-10 text-center">
+        <Sparkles className="mx-auto h-7 w-7 text-gold/75" />
+        <p className="mt-3 font-display text-lg font-bold text-olive">
+          {lang === 'ar' ? 'قريباً — صور أحدث طلبياتنا' : 'Fresh Kitchen Moments Coming Soon'}
+        </p>
+        <p className="mx-auto mt-1.5 max-w-md text-xs leading-relaxed text-olive/70 sm:text-sm">
+          {lang === 'ar'
+            ? 'نشارك قريباً صوراً حقيقية من طلبيات وبوكسات لو ماتان شي رفقة.'
+            : 'Real photos of our morning breakfast boxes and bespoke spreads will appear here shortly.'}
+        </p>
+      </div>
+    )
+  }
   return <div className="w-full">
     <div className="columns-1 gap-6 space-y-6 sm:columns-2 lg:columns-3 xl:columns-4">{visible.map(item => <article key={item.id} data-gallery-id={item.id} className="group relative break-inside-avoid overflow-hidden rounded-2xl border-2 border-dashed border-[#D9C3A9] bg-cream shadow-md transition-colors hover:border-gold">
       <div className={cn('relative overflow-hidden', GALLERY_ASPECTS[item.aspectRatio])}>

@@ -103,7 +103,7 @@ export const Menu = () => {
   const activeCategoryInfo = categories.find((c) => c.id === effectiveCategoryId)
 
   return (
-    <div className="flex flex-col gap-12 sm:gap-16 pb-16">
+    <div className={cn('flex flex-col gap-10 sm:gap-16', totalItemsCount > 0 ? 'pb-32 sm:pb-28' : 'pb-16')}>
       {/* ── Page Header ─────────────────────────────────────── */}
       <section className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center text-center">
@@ -170,12 +170,33 @@ export const Menu = () => {
       {/* ── Breakfast Boxes Grid ─────────────────────────────── */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {filteredBoxes.length === 0 ? (
-          <div className="rounded-3xl border-2 border-dashed border-kraft bg-cream p-12 text-center">
-            <Boxes className="mx-auto h-8 w-8 text-gold/60" />
-            <h4 className="mt-3 font-display text-lg font-bold text-olive">
-              {t.menu.noBoxesTitle}</h4>
-            <p className="mt-1 text-xs text-olive/60">
-              {t.menu.noBoxesDesc}</p>
+          <div className="rounded-3xl border-2 border-dashed border-kraft bg-cream px-6 py-12 text-center shadow-sm sm:p-12">
+            <Boxes className="mx-auto h-9 w-9 text-gold/70" />
+            <h4 className="mt-3 font-display text-lg font-bold text-olive sm:text-xl">
+              {enrichedBoxes.length === 0
+                ? (lang === 'ar' ? 'يتم تجهيز المنيو الطازج حالياً' : 'Fresh Seasonal Menu Coming Soon')
+                : t.menu.noBoxesTitle}
+            </h4>
+            <p className="mx-auto mt-2 max-w-md text-xs leading-relaxed text-olive/75 sm:text-sm">
+              {enrichedBoxes.length === 0
+                ? (lang === 'ar'
+                    ? 'يتم تجهيز المنيو الطازج حالياً، تواصل معنا عبر واتساب لأي استفسار.'
+                    : 'Our seasonal menu is being freshly curated. Check back soon or message us on WhatsApp!')
+                : t.menu.noBoxesDesc}
+            </p>
+            {enrichedBoxes.length === 0 && validWhatsAppNumber(settings.whatsappNumber) && (
+              <div className="mt-6 flex justify-center">
+                <a
+                  href={`https://wa.me/${settings.whatsappNumber}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-gold px-6 py-2.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-gold-deep sm:text-sm"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  <span>{lang === 'ar' ? 'تواصل معنا عبر واتساب' : 'Message Us on WhatsApp'}</span>
+                </a>
+              </div>
+            )}
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">

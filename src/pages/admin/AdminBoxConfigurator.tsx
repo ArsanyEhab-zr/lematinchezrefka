@@ -961,23 +961,34 @@ export const AdminBoxConfigurator = () => {
           </div>
         </div>
       ) : (
-        <div className="rounded-2xl border-2 border-dashed border-kraft bg-cream p-12 text-center">
+        <div className="rounded-2xl border-2 border-dashed border-kraft bg-cream p-8 text-center sm:p-12">
           <Boxes className="mx-auto h-10 w-10 text-gold" />
           <h4 className="mt-3 font-display text-xl font-bold text-olive">
-            No breakfast boxes yet
+            No breakfast boxes yet · لا توجد بوكسات بعد
           </h4>
-          <p className="mt-1 text-xs text-olive/70">
-            Create your first box to start assigning components and swap drawers.
+          <p className="mx-auto mt-1 max-w-md text-xs text-olive/70">
+            Create your first category or breakfast box to start assigning real components and swap options.
           </p>
-          <Button
-            variant="cta"
-            size="sm"
-            onClick={openCreateBoxModal}
-            className="mt-4 gap-1.5 rounded-full"
-          >
-            <Plus className="h-4 w-4" />
-            <span>Create New Box</span>
-          </Button>
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setCategoryModalState({ isOpen: true, tab: 'create', editId: null, deleteId: null })}
+              className="gap-1.5 rounded-full"
+            >
+              <Plus className="h-4 w-4" />
+              <span>+ Add Category</span>
+            </Button>
+            <Button
+              variant="cta"
+              size="sm"
+              onClick={openCreateBoxModal}
+              className="gap-1.5 rounded-full"
+            >
+              <Plus className="h-4 w-4" />
+              <span>+ Create First Box</span>
+            </Button>
+          </div>
         </div>
       )}
 
@@ -990,7 +1001,7 @@ export const AdminBoxConfigurator = () => {
           onClick={() => setIsAddComponentOpen(false)}
         >
           <div
-            className="w-full max-w-lg rounded-2xl border-2 border-dashed border-kraft bg-cream p-6 shadow-2xl"
+            className="max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-2xl border-2 border-dashed border-kraft bg-cream p-5 sm:p-6 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <h4 className="font-display text-xl font-bold text-olive">

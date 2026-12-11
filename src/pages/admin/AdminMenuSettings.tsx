@@ -342,23 +342,40 @@ export const AdminMenuSettings = () => {
 
           {/* Boxes Grid */}
           {filteredBoxes.length === 0 ? (
-            <div className="rounded-2xl border-2 border-dashed border-kraft bg-cream p-10 text-center">
-              <Boxes className="mx-auto h-8 w-8 text-gold/70" />
-              <p className="mt-2 font-display text-lg font-bold text-olive">
-                No boxes match this filter
+            <div className="rounded-2xl border-2 border-dashed border-kraft bg-cream p-8 text-center sm:p-10">
+              <Boxes className="mx-auto h-9 w-9 text-gold/75" />
+              <p className="mt-3 font-display text-lg font-bold text-olive">
+                {boxes.length === 0
+                  ? 'No breakfast boxes yet · لا توجد بوكسات بعد'
+                  : 'No boxes match this filter'}
               </p>
-              <p className="mt-1 text-xs text-olive/70">
-                Create a new box in the Configurator or clear your current category/search filter.
+              <p className="mx-auto mt-1 max-w-md text-xs text-olive/70">
+                {boxes.length === 0
+                  ? 'Start by adding your first category or creating your first breakfast box in the Configurator.'
+                  : 'Create a new box in the Configurator or clear your current category/search filter.'}
               </p>
-              <Button
-                variant="cta"
-                size="sm"
-                onClick={() => navigate('admin-boxes')}
-                className="mt-4 gap-1.5 rounded-full"
-              >
-                <Sliders className="h-3.5 w-3.5" />
-                <span>Open Box Configurator</span>
-              </Button>
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() =>
+                    setCategoryModalState({ isOpen: true, tab: 'create', editId: null, deleteId: null })
+                  }
+                  className="gap-1.5 rounded-full"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  <span>+ Add Category</span>
+                </Button>
+                <Button
+                  variant="cta"
+                  size="sm"
+                  onClick={() => navigate('admin-boxes')}
+                  className="gap-1.5 rounded-full"
+                >
+                  <Sliders className="h-3.5 w-3.5" />
+                  <span>+ Create First Box</span>
+                </Button>
+              </div>
             </div>
           ) : (
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -572,6 +589,30 @@ export const AdminMenuSettings = () => {
           </div>
 
           {/* Ingredients Table / List */}
+          {filteredIngredients.length === 0 ? (
+            <div className="rounded-2xl border-2 border-dashed border-kraft bg-cream p-8 text-center sm:p-10">
+              <Boxes className="mx-auto h-9 w-9 text-gold/75" />
+              <p className="mt-3 font-display text-lg font-bold text-olive">
+                {items.length === 0
+                  ? 'No ingredients yet · لا توجد مكونات بعد'
+                  : 'No ingredients match this filter'}
+              </p>
+              <p className="mx-auto mt-1 max-w-md text-xs text-olive/70">
+                {items.length === 0
+                  ? 'Add your first real kitchen ingredient (croissant, cheese, juice, etc.) so you can assign it to boxes and swaps.'
+                  : 'Try another category tab or add a new ingredient.'}
+              </p>
+              <Button
+                variant="cta"
+                size="sm"
+                onClick={() => setIngredientModalState({ isOpen: true, editingItem: null })}
+                className="mt-5 gap-1.5 rounded-full"
+              >
+                <Plus className="h-3.5 w-3.5" />
+                <span>+ Add Ingredient</span>
+              </Button>
+            </div>
+          ) : (
           <div className="overflow-hidden rounded-2xl border-2 border-dashed border-kraft bg-cream shadow-xs">
             <div className="divide-y divide-dashed divide-kraft/60">
               {filteredIngredients.map((item) => {
@@ -713,6 +754,7 @@ export const AdminMenuSettings = () => {
               })}
             </div>
           </div>
+          )}
         </div>
       )}
 

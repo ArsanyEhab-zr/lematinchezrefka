@@ -1,6 +1,6 @@
 import { getSupabase, integrationConfig, isStaffSession, isSupabaseConfigured, requireSupabase } from '@/lib/supabase'
 import { getAppTarget } from '@/lib/app-target'
-import { catalogSnapshot, catalogChanges, hydrateCatalog, hydrateGallery, TABLES, publicSettings, settingsRow, snake, type Catalog, type Row } from '@/lib/cloud-records'
+import { catalogSnapshot, catalogChanges, hydrateCatalog, TABLES, publicSettings, settingsRow, snake, type Catalog, type Row } from '@/lib/cloud-records'
 import { settingsSchema } from '@/lib/settings-schema'
 import { useCloudSyncStore, type CloudMutation } from '@/stores/cloud-sync-store'
 import { useSiteSettingsStore } from '@/stores/site-settings-store'
@@ -142,16 +142,8 @@ export const refreshCloud = (force = false): Promise<void> => {
       isHydrating = true
       try {
         const data = Object.fromEntries(TABLES.map((table, index) => [table, results[index].data as Row[]])) as Catalog
-        const cloudHasCatalog = Boolean(
-          data.box_categories.length ||
-          data.boxes.length ||
-          data.items.length ||
-          data.box_components.length ||
-          data.swap_options.length,
-        )
-        // Only overwrite the catalog store when Supabase holds catalog records; empty DB stays gallery-only until seeded.
-        if (cloudHasCatalog) hydrateCatalog(data)
-        else hydrateGallery(data.gallery_items)
+        // Always hydrate directly from Supabase — including empty arrays ([]) on a clean slate.
+        hydrateCatalog(data)
         const row = settings.data
         const values = settingsSchema.parse(Object.fromEntries(Object.entries(publicSettings()).map(([key, fallback]) => [key, row[snake(key)] ?? row.config?.[key] ?? fallback])))
         useSiteSettingsStore.getState().applyGlobalSettings(values)

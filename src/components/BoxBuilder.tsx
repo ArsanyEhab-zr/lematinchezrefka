@@ -119,11 +119,11 @@ export const BoxBuilder = () => {
       onClick={closeBuilder}
     >
       <div
-        className="relative my-8 flex w-full max-w-4xl flex-col overflow-hidden rounded-3xl border-2 border-dashed border-kraft bg-cream shadow-2xl transition-all"
+        className="relative flex max-h-[90dvh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border-2 border-dashed border-kraft bg-cream shadow-2xl transition-all"
         onClick={(e) => e.stopPropagation()}
       >
         {/* ── Top Header Scallop / Ribbon ────────────────────────────────────── */}
-        <div className="flex items-center justify-between border-b border-dashed border-kraft bg-blush/35 px-6 py-4 sm:px-8">
+        <div className="flex shrink-0 items-center justify-between border-b border-dashed border-kraft bg-blush/35 px-4 py-3.5 sm:px-8 sm:py-4">
           <div className="flex items-center gap-2">
             <span className="grid h-8 w-8 place-items-center rounded-full bg-cream text-gold shadow-xs">
               <Sparkles className="h-4 w-4" />
@@ -144,7 +144,7 @@ export const BoxBuilder = () => {
 
         {/* ── Main Modal Body ──────────────────────────────────────────────── */}
         {!settings.isAcceptingOrders && <p role="status" className="bg-blush p-4 text-sm">{lang === 'ar' ? settings.busyModeMessageAr : settings.busyModeMessageEn}</p>}
-        <div className="flex flex-col gap-8 p-6 sm:p-8 lg:p-10 max-h-[75vh] overflow-y-auto">
+        <div className="flex flex-1 flex-col gap-6 overflow-y-auto p-4 sm:gap-8 sm:p-8 lg:p-10">
           {/* Box Profile Banner */}
           <div className="grid grid-cols-1 items-center gap-6 sm:grid-cols-12">
             <div className="sm:col-span-4">

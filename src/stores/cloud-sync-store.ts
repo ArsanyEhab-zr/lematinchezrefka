@@ -21,7 +21,7 @@ export const useCloudSyncStore = create<CloudSyncState>()(persist(set => ({
   })),
 }), {
   name: 'le-matin-cloud-outbox',
-  version: 3,
+  version: 4,
   migrate: () => ({ queue: [] }),
   partialize: state => ({ queue: state.queue }),
 }))

@@ -253,7 +253,7 @@ export const Contact = () => {
         aria-labelledby="celebration-order-title"
         className="fixed inset-0 z-50 flex items-center justify-center bg-olive/75 p-4 backdrop-blur-sm"
       >
-        <div className="animate-lm-pop-in relative w-full max-w-md overflow-hidden rounded-3xl border-2 border-dashed border-gold bg-cream p-6 sm:p-8 text-center shadow-2xl">
+        <div className="animate-lm-pop-in relative max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-3xl border-2 border-dashed border-gold bg-cream p-5 sm:p-8 text-center shadow-2xl">
           {/* Close control in corner */}
           <button
             type="button"

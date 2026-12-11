@@ -6,9 +6,9 @@ export const isImageSource = (value: string): boolean => {
   try { return new URL(value).protocol === 'https:' } catch { return false }
 }
 
-export const assertLocalSave = (key: string, state: unknown) => {
+export const assertLocalSave = (key: string, state: unknown, version = 4) => {
   if (typeof localStorage === 'undefined') return
-  try { localStorage.setItem(key, JSON.stringify({ state, version: 0 })) }
+  try { localStorage.setItem(key, JSON.stringify({ state, version })) }
   catch { throw new Error('Browser storage is full or unavailable. Use a hosted image URL or upload to shared storage, then try again.') }
 }
 

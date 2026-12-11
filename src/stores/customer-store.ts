@@ -67,7 +67,16 @@ export const useCustomerStore = create<CustomerState>()(
       rememberProfile: (profile) => set({ profile }),
       forgetProfile: () => set({ profile: null }),
     }),
-    { name: 'le-matin-guest', storage: createJSONStorage(() => localStorage) },
+    {
+      name: 'le-matin-guest',
+      version: 4,
+      migrate: (persisted) => ({
+        selection: {},
+        customizedBoxes: [],
+        profile: (persisted as Partial<CustomerState> | undefined)?.profile ?? null,
+      }),
+      storage: createJSONStorage(() => localStorage),
+    },
   ),
 )
 

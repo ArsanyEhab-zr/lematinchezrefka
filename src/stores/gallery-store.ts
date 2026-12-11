@@ -41,7 +41,7 @@ export const useGalleryStore = create<GalleryState>()(persist((set, get) => {
     set(next)
   }
   return {
-    items: SEED_GALLERY, hasUnpublishedChanges: false, revision: 0,
+    items: [], hasUnpublishedChanges: false, revision: 0,
     addItem: draft => commit([...get().items, { ...draft, id: crypto.randomUUID(), displayOrder: get().items.length }]),
     updateItem: (id, patch) => commit(get().items.map(item => item.id === id ? { ...item, ...patch } : item)),
     removeItem: id => commit(get().items.filter(item => item.id !== id)),
@@ -55,4 +55,10 @@ export const useGalleryStore = create<GalleryState>()(persist((set, get) => {
     },
     replaceShared: items => set({ items: normalizeGallery(items), hasUnpublishedChanges: false }),
   }
-}, { name: 'le-matin-gallery', storage: createJSONStorage(() => localStorage), partialize: state => ({ items: state.items, hasUnpublishedChanges: state.hasUnpublishedChanges, revision: state.revision }) }))
+}, {
+  name: 'le-matin-gallery',
+  version: 4,
+  migrate: () => ({ items: [], hasUnpublishedChanges: false, revision: 0 }),
+  storage: createJSONStorage(() => localStorage),
+  partialize: state => ({ items: state.items, hasUnpublishedChanges: state.hasUnpublishedChanges, revision: state.revision }),
+}))

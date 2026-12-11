@@ -2,7 +2,7 @@ import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
 import { getMenuItem } from '@/data/menu'
 import { useBoxBuilderStore } from '@/stores/box-builder-store'
-import { createSeedOrders, type Order, type OrderLine, type OrderStatus } from '@/data/orders'
+import { type Order, type OrderLine, type OrderStatus } from '@/data/orders'
 
 type NewOrder = Omit<Order, 'id' | 'status' | 'createdAt'>
 
@@ -25,7 +25,7 @@ const nextOrderId = (orders: Order[]): string => {
 export const useKitchenStore = create<KitchenState>()(
   persist(
     (set, get) => ({
-      orders: createSeedOrders(),
+      orders: [],
       soldOut: [],
       setStatus: (orderId, status) =>
         set((state) => ({
@@ -51,9 +51,14 @@ export const useKitchenStore = create<KitchenState>()(
             ? state.soldOut.filter((id) => id !== itemId)
             : [...state.soldOut, itemId],
         })),
-      resetDemoData: () => set({ orders: createSeedOrders(), soldOut: [] }),
+      resetDemoData: () => set({ orders: [], soldOut: [] }),
     }),
-    { name: 'le-matin-kitchen', storage: createJSONStorage(() => localStorage) },
+    {
+      name: 'le-matin-kitchen',
+      version: 4,
+      migrate: () => ({ orders: [], soldOut: [] }),
+      storage: createJSONStorage(() => localStorage),
+    },
   ),
 )
 
